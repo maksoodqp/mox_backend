@@ -10,21 +10,37 @@ import java.util.Set;
 
 @Data
 @Entity
-@Table(name="user_data")
+@Table(name="user_data", indexes = {
+    @Index(name = "idx_user_name", columnList = "user_name"),
+    @Index(name = "idx_email", columnList = "email")
+})
 public class UserData {
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private Long id;
+    
+    @Column(name = "user_name", unique = true)
     private String user_name;
+    
     private String full_name;
+    
+    @Column(unique = true)
     private String email;
+    
     private String mobile;
     private String secret;
+    
     @CreationTimestamp
     private Timestamp cr_date;
+    
     private Integer is_active;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "user_data_roles",
+        joinColumns = @JoinColumn(name = "user_data_id"),
+        inverseJoinColumns = @JoinColumn(name = "user_role_id")
+    )
     private Set<UserRole> roles;
 
     public UserData() {
