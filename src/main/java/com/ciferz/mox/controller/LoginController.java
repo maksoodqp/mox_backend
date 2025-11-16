@@ -1,9 +1,8 @@
 package com.ciferz.mox.controller;
 
 import com.ciferz.mox.services.UserService;
-import com.sun.deploy.net.HttpResponse;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -14,9 +13,9 @@ public class LoginController {
     UserService userService;
 
     @PostMapping("/login")
-    public HttpResponse login(){
+    public ResponseEntity<String> login(){
         
 
-        return null;
+        return ResponseEntity.ok("Login endpoint");
     }
 }
